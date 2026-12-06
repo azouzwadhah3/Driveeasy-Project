@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Rapport de Projet — DriveEasy</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #111827;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 10pt;
+      margin: 0;
+    }
+
+    /* Page de garde simple et épurée */
+    .cover {
+      min-height: 248mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 20px 10px;
+      page-break-after: always;
+    }
+    .cover-top { font-size: 10.5pt; color: #111827; }
+    .cover-logo {
+      width: 210px;
+      margin: 22px auto;
+      border: none;
+      width: 260px;
+    }
+    .cover h1 {
+      font-size: 24pt;
+      color: #111827;
+      margin: 8px 0 4px;
+      font-weight: 700;
+    }
+    .cover .subtitle {
+      font-size: 12.5pt;
+      color: #111827;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .cover-box {
+      border: 1px solid #d1d5db;
+      padding: 14px 20px;
+      background: #f9fafb;
+      text-align: left;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .cover-box p { margin: 5px 0; text-align: left; }
+    .cover-footer { font-size: 9.5pt; color: #111827; }
+
+    /* Sommaire */
+    .toc-page { page-break-after: always; }
+    .toc-block { margin-bottom: 18px; }
+    .toc-block h3 {
+      margin: 0 0 8px;
+      font-size: 11.5pt;
+      color: #111827;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
+    }
+    .toc-block ul { list-style: none; padding: 0; margin: 0; }
+    .toc-block li {
+      padding: 4px 0;
+      border-bottom: 1px dotted #e5e7eb;
+      font-size: 9.5pt;
+      color: #111827;
+    }
+
+    /* Titres et texte */
+    h2 {
+      color: #111827;
+      border-bottom: 1.5px solid #111827;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 13pt;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #111827;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 10.5pt;
+      page-break-after: avoid;
+    }
+    p { margin: 5px 0 9px; text-align: justify; }
+    ul { margin: 4px 0 10px 18px; }
+    li { margin-bottom: 3px; }
+
+    /* Tableaux minimalistes */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      color: #111827;
+      font-weight: 600;
+    }
+
+    /* Code simple sur fond clair */
+    code {
+      background: #f3f4f6;
+      padding: 1px 4px;
+      font-family: Consolas, monospace;
+      font-size: 8.8pt;
+      color: #111827;
+    }
+    pre {
+      background: #f9fafb;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid #111827;
+      padding: 8px 12px;
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+      line-height: 1.45;
+      margin: 6px 0 12px;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+
+    /* Figures & schémas */
+    .figure, .svg-box {
+      margin: 10px 0 16px;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .svg-box {
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .figure img {
+      max-width: 100%;
+      max-height: 102mm;
+      border: 1px solid #d1d5db;
+    }
+    .caption {
+      font-size: 8.8pt;
+      color: #111827;
+      font-style: italic;
+      margin-top: 4px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE DE GARDE -->
+  <div class="cover">
+    <div class="cover-top">
+      <strong>Université SESAME</strong><br>
+      Licence en Informatique et Multimédia — LIM3 B/C<br>
+      Module : Développement d'applications web et multimédia
+    </div>
+
+    <div>
+      <img src="sesame-logo.png" alt="Université SESAME" class="cover-logo">
+      <h1>Rapport de Projet</h1>
+      <div class="subtitle">Plateforme de location de véhicules : « DriveEasy »</div>
+      <div class="cover-box">
+        <p><strong>Réalisé par :</strong> Azouz Wadhah</p>
+        <p><strong>Enseignant :</strong> Karim Ben Romdhane</p>
+        <p><strong>Technologies :</strong> Java 21, Spring Boot 3.4.5, Spring Cloud, Eureka, Config Server, API Gateway, Zipkin (Docker), Angular 22</p>
+        <p><strong>Année universitaire :</strong> 2025 – 2026</p>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      Projet individuel — Architecture Microservices &amp; Frontend Angular 22
+    </div>
+  </div>
+
+  <!-- SOMMAIRE, FIGURES, TABLEAUX -->
+  <div class="toc-page">
+    <div class="toc-block">
+      <h3>Table des matières</h3>
+      <ul>
+        <li>1. Introduction et contexte</li>
+        <li>2. Analyse et conception</li>
+        <li>3. Architecture globale</li>
+        <li>4. Réalisation Backend (Spring Boot / Spring Cloud)</li>
+        <li>5. Réalisation Frontend (Angular 22 — Bonus)</li>
+        <li>6. Conclusion et perspectives</li>
+        <li>7. Annexes</li>
+      </ul>
+    </div>
+
+    <div class="toc-block">
+      <h3>Table des figures</h3>
+      <ul>
+        <li>Figure 1 — Diagramme de cas d'utilisation (Agent d'agence)</li>
+        <li>Figure 2 — Diagrammes de classes des 3 microservices</li>
+        <li>Figure 3 — Schéma d'architecture globale DriveEasy</li>
+        <li>Figure 4 — Tableau de bord Eureka (services UP)</li>
+        <li>Figure 5 — Traçage distribué Zipkin</li>
+        <li>Figure 6 — Tableau de bord (/dashboard)</li>
+        <li>Figure 7 — Catalogue des véhicules (/vehicules)</li>
+        <li>Figure 8 — Liste des clients (/clients)</li>
+        <li>Figure 9 — Liste des locations (/locations)</li>
+        <li>Figure 10 — Assistant Nouvelle location (/locations/new)</li>
+        <li>Figure 11 — Retour de véhicule (/locations/:id/retour)</li>
+      </ul>
+    </div>
+
+    <div class="toc-block">
+      <h3>Table des tableaux</h3>
+      <ul>
+        <li>Tableau 1 — Choix techniques et justifications</li>
+        <li>Tableau 2 — Composants, ports et rôles</li>
+        <li>Tableau 3 — Endpoints REST exposés</li>
+        <li>Tableau 4 — Routes et composants Angular 22</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 1. INTRODUCTION -->
+  <h2>1. Introduction et contexte</h2>
+  <p>
+    La société <strong>DriveEasy</strong> souhaite remplacer son application monolithique de location de voitures par une plateforme moderne basée sur une <strong>architecture microservices</strong> (Spring Boot / Spring Cloud) accompagnée d'une interface web <strong>Angular 22</strong> pour les agents d'agence.
+  </p>
+  <p>
+    <strong>Problématique :</strong> Comment découper la gestion des véhicules, des clients et des locations en services indépendants tout en conservant un point d'entrée unique, une configuration centralisée et un suivi complet des appels inter-services ?
+  </p>
+  <ul>
+    <li><strong>Périmètre métier :</strong> gestion du parc automobile, gestion des clients et éligibilité (âge ≥ 21 ans, permis valide), cycle complet des locations (simulation, réservation, départ, retour avec pénalités, annulation) et statistiques.</li>
+    <li><strong>Périmètre technique :</strong> découverte via Eureka, configuration via Config Server, routage via API Gateway, traçage via Zipkin (Docker) et stockage en mémoire vive (RAM).</li>
+  </ul>
+
+  <!-- 2. ANALYSE ET CONCEPTION -->
+  <h2>2. Analyse et conception</h2>
+
+  <h3>2.1 Acteurs et besoins</h3>
+  <p>
+    L'acteur principal est <strong>l'agent d'agence</strong>. Il utilise l'application Angular 22 pour gérer le catalogue de véhicules, vérifier l'éligibilité des clients et piloter les locations.
+  </p>
+  <ul>
+    <li><strong>Besoins fonctionnels :</strong> CRUD véhicules avec filtres ; CRUD clients avec unicité (CIN, email, permis) et fidélité (FIDELE à 5 locations, VIP à 15) ; simulation tarifaire (remise 5 % FIDELE, 10 % VIP) ; départ, retour avec pénalité de retard (<code>1,5 × tarif/jour</code>) et annulation.</li>
+    <li><strong>Besoins non fonctionnels :</strong> isolation des données en RAM (<code>ConcurrentHashMap</code>, aucune base externe), point d'entrée unique via l'API Gateway, gestion centralisée des erreurs HTTP (400, 404, 409, 500) et traçage distribué à 100 %.</li>
+  </ul>
+
+  <h3>2.2 Diagramme de cas d'utilisation</h3>
+  <div class="svg-box">
+    <svg width="620" height="205" viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <rect x="150" y="6" width="460" height="192" fill="#fafafa" stroke="#111827" stroke-width="1.2"/>
+      <text x="380" y="23" text-anchor="middle" font-size="11" font-weight="bold" fill="#111827">Système DriveEasy</text>
+
+      <!-- Acteur -->
+      <circle cx="55" cy="75" r="12" fill="none" stroke="#111827" stroke-width="1.8"/>
+      <line x1="55" y1="87" x2="55" y2="122" stroke="#111827" stroke-width="1.8"/>
+      <line x1="34" y1="99" x2="76" y2="99" stroke="#111827" stroke-width="1.8"/>
+      <line x1="55" y1="122" x2="38" y2="148" stroke="#111827" stroke-width="1.8"/>
+      <line x1="55" y1="122" x2="72" y2="148" stroke="#111827" stroke-width="1.8"/>
+      <text x="55" y="166" text-anchor="middle" font-size="10" font-weight="bold" fill="#111827">Agent d'agence</text>
+
+      <!-- Cas -->
+      <ellipse cx="295" cy="52" rx="108" ry="16" fill="#fff" stroke="#1f2937"/>
+      <text x="295" y="56" text-anchor="middle" font-size="9.5">Gérer les véhicules (CRUD, filtres)</text>
+
+      <ellipse cx="295" cy="92" rx="108" ry="16" fill="#fff" stroke="#1f2937"/>
+      <text x="295" y="96" text-anchor="middle" font-size="9.5">Gérer les clients &amp; éligibilité</text>
+
+      <ellipse cx="295" cy="132" rx="108" ry="16" fill="#fff" stroke="#1f2937"/>
+      <text x="295" y="136" text-anchor="middle" font-size="9.5">Piloter les locations (cycle complet)</text>
+
+      <ellipse cx="295" cy="172" rx="108" ry="16" fill="#fff" stroke="#1f2937"/>
+      <text x="295" y="176" text-anchor="middle" font-size="9.5">Consulter le tableau de bord</text>
+
+      <ellipse cx="520" cy="114" rx="72" ry="15" fill="#f3f4f6" stroke="#111827"/>
+      <text x="520" y="118" text-anchor="middle" font-size="9" fill="#111827">Calculer prix &amp; pénalités</text>
+
+      <ellipse cx="520" cy="156" rx="72" ry="15" fill="#f3f4f6" stroke="#111827"/>
+      <text x="520" y="160" text-anchor="middle" font-size="9" fill="#111827">MAJ statut &amp; fidélité</text>
+
+      <line x1="80" y1="98" x2="187" y2="52" stroke="#1f2937"/>
+      <line x1="80" y1="100" x2="187" y2="92" stroke="#1f2937"/>
+      <line x1="80" y1="104" x2="187" y2="132" stroke="#1f2937"/>
+      <line x1="80" y1="108" x2="187" y2="172" stroke="#1f2937"/>
+      <line x1="403" y1="128" x2="448" y2="114" stroke="#111827" stroke-dasharray="3,3"/>
+      <line x1="403" y1="138" x2="448" y2="156" stroke="#111827" stroke-dasharray="3,3"/>
+    </svg>
+    <div class="caption">Figure 1 : Diagramme de cas d'utilisation de la plateforme DriveEasy.</div>
+  </div>
+
+  <h3>2.3 Diagrammes de classes par microservice</h3>
+  <div class="svg-box">
+    <svg width="640" height="225" viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace">
+      <rect x="8" y="8" width="198" height="208" fill="#fafafa" stroke="#111827"/>
+      <rect x="8" y="8" width="198" height="24" fill="#1f2937"/>
+      <text x="107" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Vehicule</text>
+      <text x="15" y="46" font-size="8.8">- id : Long</text>
+      <text x="15" y="60" font-size="8.8">- immatriculation : String</text>
+      <text x="15" y="74" font-size="8.8">- marque, modele : String</text>
+      <text x="15" y="88" font-size="8.8">- categorie : CategorieVehicule</text>
+      <text x="15" y="102" font-size="8.8">- annee, nbPlaces, km : int</text>
+      <text x="15" y="116" font-size="8.8">- carburant : Carburant</text>
+      <text x="15" y="130" font-size="8.8">- boite : Boite</text>
+      <text x="15" y="144" font-size="8.8">- prixJournalier : BigDecimal</text>
+      <text x="15" y="158" font-size="8.8">- statut : StatutVehicule</text>
+      <line x1="8" y1="170" x2="206" y2="170" stroke="#d1d5db"/>
+      <text x="15" y="186" font-size="8.3" fill="#1f2937">DISPONIBLE | LOUE | MAINTENANCE</text>
+      <text x="15" y="200" font-size="8.3" fill="#1f2937">ESSENCE | DIESEL | HYB | ELEC</text>
+
+      <rect x="221" y="8" width="198" height="208" fill="#fafafa" stroke="#111827"/>
+      <rect x="221" y="8" width="198" height="24" fill="#1f2937"/>
+      <text x="320" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Client</text>
+      <text x="228" y="46" font-size="8.8">- id : Long</text>
+      <text x="228" y="60" font-size="8.8">- cin, email : String (unique)</text>
+      <text x="228" y="74" font-size="8.8">- nom, prenom : String</text>
+      <text x="228" y="88" font-size="8.8">- dateNaissance : LocalDate</text>
+      <text x="228" y="102" font-size="8.8">- telephone, adresse : String</text>
+      <text x="228" y="116" font-size="8.8">- numeroPermis : String (unique)</text>
+      <text x="228" y="130" font-size="8.8">- dateExpirationPermis : Date</text>
+      <text x="228" y="144" font-size="8.8">- categorieClient : Categorie</text>
+      <text x="228" y="158" font-size="8.8">- dateInscription : LocalDate</text>
+      <line x1="221" y1="170" x2="419" y2="170" stroke="#d1d5db"/>
+      <text x="228" y="186" font-size="8.3" fill="#1f2937">STANDARD | FIDELE | VIP</text>
+      <text x="228" y="200" font-size="8.3" fill="#1f2937">Éligible si âge ≥ 21 &amp; permis OK</text>
+
+      <rect x="434" y="8" width="198" height="208" fill="#fafafa" stroke="#111827"/>
+      <rect x="434" y="8" width="198" height="24" fill="#111827"/>
+      <text x="533" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Location</text>
+      <text x="441" y="46" font-size="8.8">- id : Long</text>
+      <text x="441" y="60" font-size="8.8">- clientId, vehiculeId : Long</text>
+      <text x="441" y="74" font-size="8.8">- dateDebut, dateFinPrevue</text>
+      <text x="441" y="88" font-size="8.8">- dateRetourEffectif</text>
+      <text x="441" y="102" font-size="8.8">- kmDepart, kmRetour : Integer</text>
+      <text x="441" y="116" font-size="8.8">- prixJournalierApplique</text>
+      <text x="441" y="130" font-size="8.8">- montantTotal, penalite</text>
+      <text x="441" y="144" font-size="8.8">- statut : StatutLocation</text>
+      <text x="441" y="158" font-size="8.8">- dateCreation : LocalDateTime</text>
+      <line x1="434" y1="170" x2="632" y2="170" stroke="#d1d5db"/>
+      <text x="441" y="186" font-size="8.3" fill="#1f2937">RESERVEE | EN_COURS |</text>
+      <text x="441" y="200" font-size="8.3" fill="#1f2937">TERMINEE | ANNULEE</text>
+    </svg>
+    <div class="caption">Figure 2 : Diagrammes de classes des 3 microservices métier.</div>
+  </div>
+
+  <h3>2.4 Choix techniques</h3>
+  <table>
+    <thead><tr><th>Choix</th><th>Rôle</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td>Java 21 &amp; Spring Boot 3.4.5</td><td>Socle backend</td><td>Modèles Java simples, validation <code>@Valid</code>, Actuator intégré.</td></tr>
+      <tr><td>Spring Cloud 2024.0.1</td><td>Eureka, Config, Gateway</td><td>Découverte dynamique, configuration centralisée et routage <code>lb://</code>.</td></tr>
+      <tr><td><code>ConcurrentHashMap</code> (RAM)</td><td>Stockage sans BDD</td><td>Conformité au cahier des charges, thread-safe et démarrage instantané.</td></tr>
+      <tr><td>Zipkin (Docker)</td><td>Traçage distribué</td><td>Déploiement en une commande via <code>docker-compose.yml</code>.</td></tr>
+      <tr><td>Angular 22 (Standalone)</td><td>Frontend web</td><td>Composants autonomes, lazy loading, signaux réactifs.</td></tr>
+    </tbody>
+  </table>
+  <div class="caption" style="margin-top:-8px; margin-bottom:10px;">Tableau 1 : Choix techniques et justifications.</div>
+
+  <!-- 3. ARCHITECTURE GLOBALE -->
+  <h2>3. Architecture globale</h2>
+  <p>
+    Le frontend Angular (<code>:4200</code>) passe exclusivement par l'<strong>API Gateway</strong> (<code>:8080</code>), qui s'appuie sur <strong>Eureka</strong> (<code>:8761</code>) pour router les requêtes vers les 3 microservices métier.
+  </p>
+
+  <div class="svg-box">
+    <svg width="620" height="205" viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <rect x="15" y="65" width="115" height="52" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+      <text x="72" y="88" text-anchor="middle" font-size="10" font-weight="bold">Angular 22</text>
+      <text x="72" y="103" text-anchor="middle" font-size="9" fill="#1f2937">:4200</text>
+
+      <rect x="175" y="65" width="125" height="52" fill="#f3f4f6" stroke="#111827" stroke-width="1.5"/>
+      <text x="237" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#111827">API Gateway</text>
+      <text x="237" y="103" text-anchor="middle" font-size="9" fill="#111827">:8080 (CORS, lb://)</text>
+
+      <rect x="360" y="14" width="140" height="40" fill="#fff" stroke="#111827"/>
+      <text x="430" y="32" text-anchor="middle" font-size="9.5" font-weight="bold">vehicule-service</text>
+      <text x="430" y="45" text-anchor="middle" font-size="8.5" fill="#1f2937">:8081</text>
+
+      <rect x="360" y="71" width="140" height="40" fill="#fff" stroke="#111827"/>
+      <text x="430" y="89" text-anchor="middle" font-size="9.5" font-weight="bold">client-service</text>
+      <text x="430" y="102" text-anchor="middle" font-size="8.5" fill="#1f2937">:8082</text>
+
+      <rect x="360" y="128" width="140" height="40" fill="#f3f4f6" stroke="#111827"/>
+      <text x="430" y="146" text-anchor="middle" font-size="9.5" font-weight="bold">location-service</text>
+      <text x="430" y="159" text-anchor="middle" font-size="8.5" fill="#111827">:8083 (RestClient)</text>
+
+      <rect x="15" y="158" width="135" height="36" fill="#f3f4f6" stroke="#1f2937"/>
+      <text x="82" y="175" text-anchor="middle" font-size="9" font-weight="bold">Eureka (:8761)</text>
+      <text x="82" y="187" text-anchor="middle" font-size="8" fill="#1f2937">Service Registry</text>
+
+      <rect x="165" y="158" width="135" height="36" fill="#f3f4f6" stroke="#1f2937"/>
+      <text x="232" y="175" text-anchor="middle" font-size="9" font-weight="bold">Config Server (:8888)</text>
+      <text x="232" y="187" text-anchor="middle" font-size="8" fill="#1f2937">config-repo YAML</text>
+
+      <rect x="525" y="71" width="82" height="97" fill="#f3f4f6" stroke="#111827"/>
+      <text x="566" y="114" text-anchor="middle" font-size="9.5" font-weight="bold">Zipkin</text>
+      <text x="566" y="129" text-anchor="middle" font-size="8.5" fill="#1f2937">Docker :9411</text>
+
+      <line x1="130" y1="91" x2="175" y2="91" stroke="#111827" stroke-width="1.5"/>
+      <line x1="300" y1="82" x2="360" y2="34" stroke="#111827" stroke-width="1.2"/>
+      <line x1="300" y1="91" x2="360" y2="91" stroke="#111827" stroke-width="1.2"/>
+      <line x1="300" y1="100" x2="360" y2="148" stroke="#111827" stroke-width="1.2"/>
+      <path d="M 360 148 Q 332 91 360 34" fill="none" stroke="#111827" stroke-dasharray="3,3"/>
+      <path d="M 360 144 Q 344 118 360 95" fill="none" stroke="#111827" stroke-dasharray="3,3"/>
+    </svg>
+    <div class="caption">Figure 3 : Architecture globale et communication inter-services.</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Composant</th><th>Port</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><code>service-registry</code></td><td>8761</td><td>Annuaire Eureka des services enregistrés.</td></tr>
+      <tr><td><code>config-server</code></td><td>8888</td><td>Centralisation des configurations YAML (<code>config-repo/</code>).</td></tr>
+      <tr><td><code>vehicule-service</code></td><td>8081</td><td>Gestion du parc automobile et des disponibilités.</td></tr>
+      <tr><td><code>client-service</code></td><td>8082</td><td>Gestion des clients, éligibilité et fidélité.</td></tr>
+      <tr><td><code>location-service</code></td><td>8083</td><td>Orchestration des locations, tarifs, pénalités et statistiques.</td></tr>
+      <tr><td><code>api-gateway</code></td><td>8080</td><td>Point d'entrée unique, routage <code>lb://</code>, CORS, filtre global.</td></tr>
+      <tr><td><code>zipkin</code> (Docker)</td><td>9411</td><td>Traçage distribué des requêtes inter-services.</td></tr>
+      <tr><td><code>driveeasy-frontend</code></td><td>4200</td><td>Interface Angular 22 pour les agents d'agence.</td></tr>
+    </tbody>
+  </table>
+  <div class="caption" style="margin-top:-8px; margin-bottom:10px;">Tableau 2 : Composants, ports et rôles.</div>
+
+  <!-- 4. REALISATION BACKEND -->
+  <h2>4. Réalisation Backend (Spring Boot / Spring Cloud)</h2>
+  <p>
+    <strong>Service Registry &amp; Config Server :</strong> <code>service-registry</code> démarre sur <code>8761</code> avec <code>@EnableEurekaServer</code>. <code>config-server</code> (<code>8888</code>) expose les propriétés communes (Eureka, Actuator, Zipkin) et les profils par service.
+  </p>
+  <p>
+    <strong>Microservices &amp; Gateway :</strong> chaque service suit le modèle <code>Controller → Repository</code> avec validation <code>@Valid</code> et gestion globale des exceptions (<code>@RestControllerAdvice</code>). La Gateway (<code>8080</code>) applique <code>StripPrefix=1</code> et autorise <code>http://localhost:4200</code>.
+  </p>
+  <pre>// LocationController.java — Démarrage avec compensation si erreur
+updateVehiculeStatut(location.getVehiculeId(), "LOUE", null);
+try {
+    location.setStatut(StatutLocation.EN_COURS);
+    return LocationResponse.fromEntity(repository.save(location));
+} catch (Exception ex) {
+    updateVehiculeStatutSafe(location.getVehiculeId(), "DISPONIBLE", null);
+    throw ex;
+}</pre>
+
+  <table>
+    <thead><tr><th>Service</th><th>Endpoints principaux</th></tr></thead>
+    <tbody>
+      <tr><td><code>vehicule-service</code></td><td><code>GET/POST /vehicules</code>, <code>GET/PUT/DELETE /vehicules/{id}</code>, <code>PATCH /vehicules/{id}/statut</code>, <code>GET /vehicules/disponibles</code></td></tr>
+      <tr><td><code>client-service</code></td><td><code>GET/POST /clients</code>, <code>GET/PUT/DELETE /clients/{id}</code>, <code>GET /clients/{id}/eligibilite</code>, <code>PATCH /clients/{id}/categorie</code></td></tr>
+      <tr><td><code>location-service</code></td><td><code>GET/POST /locations</code>, <code>POST /locations/simulation</code>, <code>PATCH /locations/{id}/depart|retour|annulation</code>, <code>GET /locations/statistiques</code></td></tr>
+    </tbody>
+  </table>
+  <div class="caption" style="margin-top:-8px; margin-bottom:10px;">Tableau 3 : Endpoints REST exposés par les 3 microservices.</div>
+
+  <div class="figure">
+    <img src="screenshots/eureka.png" alt="Tableau de bord Eureka">
+    <div class="caption">Figure 4 : Tableau de bord Eureka montrant les 4 instances enregistrées (UP).</div>
+  </div>
+
+  <div class="figure">
+    <img src="screenshots/zipkin.png" alt="Traces Zipkin">
+    <div class="caption">Figure 5 : Traces Zipkin — Temps de réponse mesurés entre 18 ms et 40 ms sur les appels REST.</div>
+  </div>
+
+  <!-- 5. REALISATION FRONTEND -->
+  <h2>5. Réalisation Frontend (Angular 22 — Bonus)</h2>
+  <p>
+    L'application Angular 22 est organisée en <code>src/app/core/</code> (modèles, <code>VehiculeService</code>, <code>ClientService</code>, <code>LocationService</code>, <code>agencyAuthGuard</code>, <code>apiErrorInterceptor</code>) et <code>src/app/features/</code> (composants standalone chargés en lazy loading).
+  </p>
+
+  <table>
+    <thead><tr><th>Route</th><th>Composant</th><th>Fonctionnalité</th></tr></thead>
+    <tbody>
+      <tr><td><code>/dashboard</code></td><td><code>DashboardComponent</code></td><td>Indicateurs du parc, chiffre d'affaires et top véhicules</td></tr>
+      <tr><td><code>/vehicules</code>, <code>/new</code>, <code>/:id/edit</code></td><td><code>VehiculeList</code> / <code>Form</code></td><td>Catalogue avec filtres, tri, pagination et formulaire réactif</td></tr>
+      <tr><td><code>/clients</code>, <code>/clients/:id</code></td><td><code>ClientList</code> / <code>Detail</code></td><td>Recherche, badges fidélité, alerte permis expiré et historique</td></tr>
+      <tr><td><code>/locations</code>, <code>/new</code>, <code>/:id/retour</code></td><td><code>LocationList</code> / <code>Wizard</code> / <code>Retour</code></td><td>Cycle complet, assistant 5 étapes, pénalités et bon imprimable</td></tr>
+    </tbody>
+  </table>
+  <div class="caption" style="margin-top:-8px; margin-bottom:10px;">Tableau 4 : Routes et composants de l'application Angular 22.</div>
+
+  <div class="figure">
+    <img src="screenshots/dashboard.png" alt="Tableau de bord">
+    <div class="caption">Figure 6 : Tableau de bord (/dashboard).</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/vehicules.png" alt="Catalogue des véhicules">
+    <div class="caption">Figure 7 : Catalogue des véhicules (/vehicules).</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/clients.png" alt="Liste des clients">
+    <div class="caption">Figure 8 : Liste des clients (/clients).</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/locations.png" alt="Liste des locations">
+    <div class="caption">Figure 9 : Liste des locations (/locations).</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/location_new.png" alt="Nouvelle location">
+    <div class="caption">Figure 10 : Assistant Nouvelle location (/locations/new).</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/location_retour.png" alt="Retour de véhicule">
+    <div class="caption">Figure 11 : Retour de véhicule (/locations/:id/retour).</div>
+  </div>
+
+  <!-- 6. CONCLUSION -->
+  <h2>6. Conclusion et perspectives</h2>
+  <p>
+    DriveEasy répond à l'ensemble des exigences du cahier des charges grâce à une architecture microservices Spring Boot / Spring Cloud complète (Eureka, Config Server, Gateway, Zipkin) et un frontend Angular 22 moderne.
+  </p>
+  <p>
+    <strong>Perspectives :</strong> remplacer le stockage en mémoire vive (<code>ConcurrentHashMap</code>) par une base PostgreSQL par microservice, ajouter une authentification JWT (Spring Security / Keycloak) et automatiser les tests d'intégration.
+  </p>
+
+  <!-- 7. ANNEXES -->
+  <h2>7. Annexes</h2>
+  <ul>
+    <li><strong>Dépôt GitHub Backend :</strong> <a href="https://github.com/azouzwadhah3/driveeasy-backend" target="_blank">https://github.com/azouzwadhah3/driveeasy-backend</a></li>
+    <li><strong>Dépôt GitHub Frontend :</strong> <a href="https://github.com/azouzwadhah3/driveeasy-frontend" target="_blank">https://github.com/azouzwadhah3/driveeasy-frontend</a></li>
+    <li><strong>Dépôt GitHub Rapport :</strong> <a href="https://github.com/azouzwadhah3/driveeasy-rapport" target="_blank">https://github.com/azouzwadhah3/driveeasy-rapport</a></li>
+    <li><strong>Webographie :</strong> Documentation officielle Spring Boot (spring.io), Spring Cloud, Angular (angular.dev), OpenZipkin.</li>
+  </ul>
+
+</body>
+</html>
